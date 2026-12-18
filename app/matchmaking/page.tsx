@@ -12,7 +12,8 @@ export const revalidate = 60;
 // The three membership tiers. Tier 3 is highlighted.
 const TIERS = [1, 2, 3];
 const FEATURES = [1, 2, 3, 4];
-const FAQS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+// Display order. 10 and 11 were added later; numbers stay fixed so Notion overrides keep matching.
+const FAQS = [1, 2, 10, 11, 3, 4, 5, 6, 7, 8, 9];
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getCopy();
@@ -25,6 +26,7 @@ export default async function Matchmaking() {
     value: c.t(`match.tier.${n}.name`),
     label: `${c.t(`match.tier.${n}.name`)} · ${c.t(`match.tier.${n}.price`)}/month`,
     payment: { label: c.t(`match.pay.${n}`), url: c.href(`match.pay.${n}`) },
+    reviewed: n === 3, // only Diamond is by application; Classic and Concierge join directly
   }));
 
   return (
@@ -59,6 +61,7 @@ export default async function Matchmaking() {
           eyebrow: c.t("match.apply.eyebrow"),
           title: c.t("match.apply.title"),
           text: c.t("match.apply.text"),
+          textReviewed: c.t("match.apply.text.review"),
           notes: [
             { text: c.t("match.apply.note.3"), href: c.href("match.apply.note.3") },
           ],
@@ -76,6 +79,7 @@ export default async function Matchmaking() {
               <p className="tier-price-note">{c.t(`${k}.priceNote`)}</p>
               <p className="tier-deposit">{c.t(`${k}.deposit`)}</p>
               <ul className="tier-features">
+                {c.t(`${k}.includes`) && <li className="tier-includes">{c.t(`${k}.includes`)}</li>}
                 {FEATURES.map((f) => c.t(`${k}.f${f}`)).filter(Boolean).map((text) => <li key={text}>{text}</li>)}
               </ul>
               <a className="btn tier-btn" href={c.href(`${k}.button`)}>{c.t(`${k}.button`)} <span className="tier-arrow" aria-hidden="true">→</span></a>

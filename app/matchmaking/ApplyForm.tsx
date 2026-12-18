@@ -9,6 +9,7 @@ export type TierOption = {
   value: string;
   label: string;
   payment: { label: string; url: string }; // url is "" until a Stripe link is set
+  reviewed: boolean; // true when applications are reviewed before acceptance (Diamond)
 };
 type Errors = Partial<Record<string, string>>;
 
@@ -165,9 +166,11 @@ export default function ApplyForm({ tier: selected, textConsent }: { tier: TierO
         <label className="apply-check">
           <input type="checkbox" name="nonRefundable" value="yes" {...invalid("nonRefundable")} />
           <span>
-            {/deposit/i.test(selected.payment.label)
-              ? <>My {selected.payment.label} counts toward my first month. I understand it&rsquo;s non-refundable, even if my application isn&rsquo;t accepted, as it covers my profile review and call.</>
-              : <>I understand my {selected.payment.label} is non-refundable.</>}
+            {selected.reviewed
+              ? <>My {selected.payment.label} counts toward my first month. I understand it&rsquo;s non-refundable, even if my application isn&rsquo;t accepted, as it covers my profile review and one-on-one.</>
+              : /deposit/i.test(selected.payment.label)
+                ? <>My {selected.payment.label} counts toward my first month. I understand it&rsquo;s non-refundable.</>
+                : <>I understand my {selected.payment.label} is non-refundable.</>}
           </span>
         </label>
         {err("nonRefundable")}

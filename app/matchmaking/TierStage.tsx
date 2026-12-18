@@ -5,7 +5,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import ApplyForm, { type TierOption } from "./ApplyForm";
 
-type Intro = { eyebrow: string; title: string; text: string; notes: { text: string; href?: string }[] };
+type Intro = { eyebrow: string; title: string; text: string; textReviewed: string; notes: { text: string; href?: string }[] };
 
 // Switching tiers from inside the form is quiet on purpose: nothing travels and the page never scrolls.
 // The card stays in place while its color eases over; the old words fade out quickly and the new ones
@@ -125,7 +125,7 @@ export default function TierStage({ tiers, textConsent, intro, children }: {
               <span aria-hidden="true"></span>
             </button>
             <h3 className="intake-title">{intro.title}</h3>
-            <p className="intake-lede">{intro.text}</p>
+            <p className="intake-lede">{tier.reviewed ? intro.textReviewed : intro.text}</p>
             <ApplyForm tier={tier} textConsent={textConsent} />
             <p className="intake-notes">
               {intro.notes.map((n, i) => (
