@@ -903,3 +903,6 @@ h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
 /* "Everything in Classic, plus": a quiet lead-in at the top of the feature list, not a bullet */
 .match-page .tier-features li.tier-includes { padding-left: 0; margin-bottom: -2px; font-size: 0.64rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ice); }
 .match-page .tier-features li.tier-includes::before { content: none; display: none; }
+/* The lead-in reads as part of the list: same size as the bullets, in the serif, no caps */
+.match-page .tier-features li.tier-includes { font-family: var(--serif); font-size: 1.15rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--platinum); margin-bottom: 2px; }
+.match-page .tier-featured .tier-features li.tier-includes { color: var(--ivory, #f1ece1); }

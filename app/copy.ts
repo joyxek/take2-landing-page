@@ -118,7 +118,7 @@ export const COPY_DEFAULTS: Record<string, CopyEntry> = {
   "match.tier.3.priceNote": { section: "Matchmaking", label: "Tier 3: note under price", text: "Founding member pricing" },
   "match.tier.3.tagline": { section: "Matchmaking", label: "Tier 3: one-line summary", text: "Bespoke matchmaking in a private members' club." },
   "match.tier.3.deposit": { section: "Matchmaking", label: "Tier 3: deposit line", text: "$250 deposit, counted toward your first month. By application only, so we can make sure it's the right fit." },
-  "match.tier.3.includes": { section: "Matchmaking", label: "Tier 3: lead-in above the features (blank to hide)", text: "Everything in Concierge, plus" },
+  "match.tier.3.includes": { section: "Matchmaking", label: "Tier 3: lead-in above the features (blank to hide)", text: "Everything in Classic and Concierge, plus" },
   "match.tier.3.f1": { section: "Matchmaking", label: "Tier 3: feature 1", text: "Starts with a one-on-one with your matchmaker to really get to know you and your type" },
   "match.tier.3.f2": { section: "Matchmaking", label: "Tier 3: feature 2", text: "A wider, personal search built entirely around you" },
   "match.tier.3.f3": { section: "Matchmaking", label: "Tier 3: feature 3", text: "A monthly Diamond dinner for twelve: cocktail hour, then an intimate chef’s table, seated beside your match" },
