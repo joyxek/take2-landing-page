@@ -164,7 +164,11 @@ export default function ApplyForm({ tier: selected, textConsent }: { tier: TierO
         <p className="apply-pay-line"><span>Due today</span><strong key={selected.value} className="intake-swap">{selected.payment.label}</strong></p>
         <label className="apply-check">
           <input type="checkbox" name="nonRefundable" value="yes" {...invalid("nonRefundable")} />
-          <span>I understand my {selected.payment.label} is non-refundable.</span>
+          <span>
+            {/deposit/i.test(selected.payment.label)
+              ? <>My {selected.payment.label} counts toward my first month. I understand it&rsquo;s non-refundable, even if my application isn&rsquo;t accepted, as it covers my profile review and call.</>
+              : <>I understand my {selected.payment.label} is non-refundable.</>}
+          </span>
         </label>
         {err("nonRefundable")}
       </div>
