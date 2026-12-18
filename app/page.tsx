@@ -1,6 +1,7 @@
 // Take2 landing page
 // Events, banner and ticket note come from Notion (see app/content.ts).
 import { getSettings, getCopy } from "./content";
+import Nav from "./Nav";
 
 const LUMA_EMBED_URL = "https://luma.com/embed/calendar/cal-zgGcKswZRqDTOo3/events";
 // To change event photos, replace the files in /public/assets/photos and update the list below.
@@ -30,17 +31,7 @@ export default async function Home() {
   <img className="hero-bg" src="/assets/hero.jpg" alt="" width="2400" height="1600" />
   <div className="hero-shade" aria-hidden="true"></div>
 
-  <nav className="nav" aria-label="Main">
-    <div className="nav-side">
-      <a href="#events">{c.t("nav.events")}</a>
-      <a href="#philosophy">{c.t("nav.philosophy")}</a>
-    </div>
-    <a href="#top" className="nav-mark" aria-label="Take2 home"><img src="/assets/take2-wordmark-green.png" alt="Take2" width="641" height="275" /></a>
-    <div className="nav-side nav-right">
-      <a href="#how">{c.t("nav.how")}</a>
-      <a href={c.href("nav.join")} target="_blank" rel="noopener">{c.t("nav.join")}</a>
-    </div>
-  </nav>
+  <Nav c={c} home />
 
   <div className="hero-copy">
     <h1>{c.t("hero.title")}</h1>
